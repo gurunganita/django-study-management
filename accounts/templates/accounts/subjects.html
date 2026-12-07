@@ -1,0 +1,42 @@
+{% extends 'accounts/base.html' %}
+
+{% block content %}
+
+<h1>My Subjects</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Subject Name:</label>
+    <input type="text" name="name" required>
+
+    <br><br>
+
+    <label>Description:</label>
+    <textarea name="description" required></textarea>
+
+    <br><br>
+
+    <button type="submit">Add Subject</button>
+</form>
+
+<hr>
+
+<h2>My Learning Subjects</h2>
+
+{% for subject in subjects %}
+    <p>
+        {{ subject.name }} - {{ subject.description }}
+
+        <a href="{% url 'edit_subject' subject.id %}">Edit</a>
+
+        <form method="POST" action="{% url 'delete_subject' subject.id %}">
+            {% csrf_token %}
+            <button type="submit">Delete</button>
+        </form>
+    </p>
+{% empty %}
+    <p>No subjects available.</p>
+{% endfor %}
+
+{% endblock %}
